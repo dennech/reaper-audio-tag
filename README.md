@@ -1,8 +1,8 @@
 # REAPER Audio Tag
 
-`REAPER Audio Tag` is a small REAPER action for fast clip-level audio inspection. Select one audio item, run the action, and get compact local `PANNs Cnn14` tags inside REAPER.
+Tag a selected audio item without leaving REAPER. Get a short list of likely sounds, then optionally save the tags in the item's notes and create a matching project region. Audio analysis runs locally; your clips are not uploaded.
 
-Install it with ReaPack, download the ONNX model from inside the REAPER window once, then analyze audio locally without installing Python or leaving your DAW. After analysis, `Write Tags to Project` can save the result into the selected item notes and create a matching project region.
+**[Install with ReaPack](#install)** · macOS (Apple Silicon and Intel) and Windows (x64) · No Python setup. First run downloads a 327 MB model; after that, analysis works offline.
 
 ![REAPER Audio Tag report window](docs/images/reaper-audio-tag-hero.png)
 
@@ -64,6 +64,7 @@ REAPER/Data/reaper-panns-item-report/models/
 
 - macOS Apple Silicon and Intel: CoreML is tried first, then CPU fallback.
 - Windows x64: DirectML is tried first, then CPU fallback.
+- Linux: no packaged backend yet.
 - If GPU acceleration is unavailable, analysis still runs on CPU.
 
 The first CoreML run on macOS can be slower because macOS compiles and caches the model.
